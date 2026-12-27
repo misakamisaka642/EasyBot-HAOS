@@ -1,7 +1,0 @@
-configuration:
-  auto_login_qq:
-    name: 自动登录 QQ 账号
-    description: 可选的纯数字 QQ 号码；留空时在网页面板操作登录。不需要填写密码。
-network:
-  1003/tcp: LLBot 网页管理面板
-  6103/tcp: Milky 协议服务
