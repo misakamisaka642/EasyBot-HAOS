@@ -26,16 +26,6 @@ def key(version):
     return (*map(int, base.split(".")), 0 if dev else 1, int(dev or 0))
 
 
-def official_llbot():
-    info = get_json("https://api.github.com/repos/LuckyLilliaDev/LuckyLilliaBot/releases/latest")
-    version = info["tag_name"].removeprefix("v")
-    if not re.fullmatch(r"\d+\.\d+\.\d+", version):
-        raise ValueError("LLBot 正式版格式改变")
-    if not any(a["name"] == "LuckyLillia.zip" for a in info.get("assets", [])):
-        raise ValueError("LLBot 官方发行包名称改变，需要调整封装")
-    return version
-
-
 def official_easybot():
     # 从官方开发版元数据中读取版本；不接受第三方镜像。
     # 若元数据结构改变，停止同步而不是猜测版本或 URL。
@@ -69,7 +59,4 @@ def update(folder, arg, latest):
 
 
 if __name__ == "__main__":
-    # 任一检查异常时不发布不完整变更，由维护者查看 Actions 日志。
-    llbot, easybot = official_llbot(), official_easybot()
-    update("llbot_arm64", "LLBOT_VERSION", llbot)
-    update("easybot_original_box64", "EASYBOT_VERSION", easybot)
+    update("easybot_original_box64", "EASYBOT_VERSION", official_easybot())
