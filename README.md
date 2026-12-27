@@ -1,2 +1,38 @@
-# HAOS-Bots
-Home Assistant OS ARM64 apps for LuckyLilliaBot and EasyBot, with persistent updates.
+# HAOS 机器人应用仓库
+
+专为树莓派等 ARM64 设备上的 Home Assistant OS 提供 LLBot 与 EasyBot 原版程序的 HA 应用封装。应用名称、设置说明、端口描述、文档及封装日志采用简体中文。版本号与上游发行版保持一致，不附加 HAOS 后缀。
+
+## 应用
+
+| 应用 | 版本频道 | 兼容架构 | 网页面板 | 服务端口 |
+| --- | --- | --- | --- | --- |
+| LLBot ARM64 | 官方正式版 | ARM64 | 1003 | Milky 6103 |
+| EasyBot ARM64（Box64 兼容版） | 官方开发版 | ARM64（模拟 x64） | 5000 | 桥接 26990 |
+
+最新封装版本以相应应用的 config.yaml 为准。此仓库不是两款程序的官方项目；构建时直接从官方发行渠道下载程序，不在 GitHub 上传原版二进制文件、登录信息或运行数据。
+
+## 添加至 Home Assistant
+
+1. 进入「设置 → 应用 → 应用商店 → 仓库」。
+2. 点击右下角「添加」，粘贴：
+   `https://github.com/misakamisaka642/HAOS-Bots`
+3. 返回应用商店，选择本仓库内的应用安装。首次构建需要联网从官方服务器下载程序、依赖并编译 Box64，可能耗时较长。
+4. 根据应用文档配置并启动。安装后可通过 HA 的应用更新入口检查仓库版本。
+
+**已有本地应用的用户：先备份。** 本仓库的应用 ID 与 local_llbot_arm64、local_easybot_original_box64 不同，Home Assistant 不会自动把它们的私有数据迁移到新应用。先创建包含旧应用的完整备份，保留原应用和源文件。不要同时启动新旧应用（端口相同）。请先完成数据迁移、核对登录和连接状态，再考虑停用旧应用；不要直接卸载旧应用。
+
+## 更新策略
+
+- LLBot 跟随 GitHub 官方正式版；EasyBot 跟随官方开发版（与原有安装频道一致）。
+- 优先使用 HA 应用更新，以使版本标签与封装程序一致。应用内部更新会使真实运行版本与 HA 标签暂时不一致；请避免在 HA 更新前后混用两种机制。
+- GitHub Actions 定期检查上游版本，只有相应 ARM64 镜像构建成功且通过封装校验，才同步版本号。上游更改发行格式、依赖或下载地址时，自动更新可能停止，需维护封装。
+- EasyBot 使用 Box64，属于实验性兼容方案。初版尚未在真实树莓派 HAOS 上验证完整运行与登录流程。建议关闭 HA 自动安装更新开关，先备份再手动更新。
+- 机器人管理面板及服务端口仅建议对可信局域网或安全 VPN 开放，不要无保护直接暴露公网。
+
+## 官方来源
+
+- [LuckyLilliaBot](https://github.com/LuckyLilliaDev/LuckyLilliaBot)
+- [EasyBot 官方下载](https://docs.inectar.cn/download/easybot/)
+- [Box64](https://github.com/ptitSeb/box64)
+
+原版应用自身的界面和语言由上游提供，本仓库只负责 HA 封装的本地化。
